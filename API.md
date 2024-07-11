@@ -238,3 +238,17 @@ Logger::Untab      // Untab once, again on a new line after this command
 Logger::Time       // Write a short timestamp                            
 Logger::ExactTime  // Write an exhaustive timestamp                      
 ```
+
+## Tabulation
+You can also use `Logger::Tabs{N}` as an argument, to specify how many tabulations will be applied on next logged message.
+⚠️ `Logger::Tabs{N}` should be used as the last argument, and will make the logging function return a `ScopedTab` that you should keep in a variable, that will automatically untab when out of scope. If you forget to keep that return value, you'll likely see no tabulation at all.
+```c++
+auto scopedTabs = Logger::Network("This is a network message", Logger::Tabs{3});
+Logger::Line("This should be a continued network on a new line, without any prefix");
+Logger::Append(", and this should be appended");
+// Will automatically untab, when scopedTabs goes out of scope
+```
+Output:
+
+![image](https://github.com/Langulus/Logger/assets/1529601/b821dfde-615c-4815-a49e-ea9a19aef316)
+
