@@ -281,7 +281,7 @@ int main(int argc, char* argv[]) {
 ⚠️ Attachment objects aren't managed by the logger - you are responsible for creating and destroying them. Make sure you don't destroy an attachment before detaching it.
 
 The logger library comes with two stock attachments:
- - `MessageSink` - with a global instance `MessageSinkInstance`. It consumes any message it receives. Useful if you want to disable logging, when attached via `AttachRedirector`.
- - `ToHTML` - you'll have to instantiate it yourself as shown in the example above - useful to redirect/duplicate any logging in an HTML file.
+ - `Logger::MessageSink` - with a global instance `Logger::MessageSinkInstance`. It consumes any message it receives. Useful if you want to disable logging, when attached via `Logger::AttachRedirector`.
+ - `Logger::ToHTML` - you'll have to instantiate it yourself as shown in the example above - useful to redirect/duplicate any logging in an HTML file.
 
 You can create your own attachments, by inheriting the `Logger::A::Interface`.
