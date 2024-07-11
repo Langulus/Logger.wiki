@@ -12,7 +12,7 @@ Output:
 ## Logger::Fatal
 ```c++
 Logger::Fatal(...);
-Logger::FatalTab(...);
+Logger::FatalTab(...) -> Logger::ScopedTab;
 ```
 Output:
 
@@ -21,7 +21,7 @@ Output:
 ## Logger::Error
 ```c++
 Logger::Error(...);
-Logger::ErrorTab(...);
+Logger::ErrorTab(...) -> Logger::ScopedTab;
 ```
 Output:
 
@@ -30,7 +30,7 @@ Output:
 ## Logger::Warning
 ```c++
 Logger::Warning(...);
-Logger::WarningTab(...);
+Logger::WarningTab(...) -> Logger::ScopedTab;
 ```
 Output:
 
@@ -39,7 +39,7 @@ Output:
 ## Logger::Verbose
 ```c++
 Logger::Verbose(...);
-Logger::VerboseTab(...);
+Logger::VerboseTab(...) -> Logger::ScopedTab;
 ```
 Output:
 
@@ -48,7 +48,7 @@ Output:
 ## Logger::Info
 ```c++
 Logger::Info(...);
-Logger::InfoTab(...);
+Logger::InfoTab(...) -> Logger::ScopedTab;
 ```
 Output:
 
@@ -57,7 +57,7 @@ Output:
 ## Logger::Message
 ```c++
 Logger::Message(...);
-Logger::MessageTab(...);
+Logger::MessageTab(...) -> Logger::ScopedTab;
 ```
 Output:
 
@@ -66,7 +66,7 @@ Output:
 ## Logger::Special
 ```c++
 Logger::Special(...);
-Logger::SpecialTab(...);
+Logger::SpecialTab(...) -> Logger::ScopedTab;
 ```
 Output:
 
@@ -75,7 +75,7 @@ Output:
 ## Logger::Flow
 ```c++
 Logger::Flow(...);
-Logger::FlowTab(...);
+Logger::FlowTab(...) -> Logger::ScopedTab;
 ```
 Output:
 
@@ -84,7 +84,7 @@ Output:
 ## Logger::Input
 ```c++
 Logger::Input(...);
-Logger::InputTab(...);
+Logger::InputTab(...) -> Logger::ScopedTab;
 ```
 Output:
 
@@ -93,7 +93,7 @@ Output:
 ## Logger::Network
 ```c++
 Logger::Network(...);
-Logger::NetworkTab(...);
+Logger::NetworkTab(...) -> Logger::ScopedTab;
 ```
 Output:
 
@@ -102,7 +102,7 @@ Output:
 ## Logger::OS
 ```c++
 Logger::OS(...);
-Logger::OSTab(...);
+Logger::OSTab(...) -> Logger::ScopedTab;
 ```
 Output:
 
@@ -111,7 +111,7 @@ Output:
 ## Logger::Prompt
 ```c++
 Logger::Prompt(...);
-Logger::PromptTab(...);
+Logger::PromptTab(...) -> Logger::ScopedTab;
 ```
 Output:
 
