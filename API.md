@@ -145,3 +145,46 @@ Output:
 
 
 # Command arguments
+Logger accepts some special arguments, that change the logging state, such as tabulation, color and style.
+
+## Colors
+Here's a list of the available colors. These colors are encoded using ANSI/VT100 escape sequences, when logged into consoles, or HTML tags when logged in html files:
+```c++
+Logger::NoForeground // Sets foreground color to the default
+Logger::NoBackground // Sets background color to the default
+
+// Foreground colors:
+Logger::Black
+Logger::DarkRed
+Logger::DarkGreen
+Logger::DarkYellow
+Logger::DarkBlue
+Logger::DarkPurple
+Logger::DarkCyan
+Logger::Gray
+Logger::DarkGray
+Logger::Red
+Logger::Green
+Logger::Yellow
+Logger::Blue
+Logger::Purple
+Logger::Cyan
+Logger::White
+
+// Background colors
+Logger::BlackBgr
+Logger::DarkRedBgr
+Logger::DarkGreenBgr
+Logger::DarkYellowBgr
+Logger::DarkBlueBgr
+Logger::DarkPurpleBgr
+Logger::DarkCyanBgr
+Logger::GrayBgr
+Logger::DarkGrayBgr
+Logger::RedBgr
+Logger::GreenBgr
+Logger::YellowBgr
+Logger::BlueBgr
+Logger::PurpleBgr
+Logger::CyanBgr
+Logger::WhiteBgr
