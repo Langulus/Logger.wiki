@@ -148,7 +148,7 @@ Output:
 Logger accepts some special arguments, that change the logging state, such as tabulation, color and style.
 
 ## Colors
-Here's a list of the available colors. These colors are encoded using ANSI/VT100 escape sequences, when logged into consoles, or HTML tags when logged in html files:
+Here's a list of the available colors. These colors are encoded using ANSI/VT100 escape sequences when written in terminals, or HTML tags when logged in html files:
 ```c++
 Logger::NoForeground // Sets foreground color to the default
 Logger::NoBackground // Sets background color to the default
@@ -210,3 +210,31 @@ Output:
 
 ![image](https://github.com/Langulus/Logger/assets/1529601/441a04c0-734a-4944-8dad-7e43068c80f7)
 
+## Emphasis
+Much like colors, you can apply some emphasis styles. Unfortunately, most of these aren't available on Windows terminals.
+```c++		
+Logger::Bold       // Not working on windows                 
+Logger::Faint      // Not working on windows                 
+Logger::Italic     // Not working on windows                 
+Logger::Underline  // Used in Logger::Section, for example
+Logger::Blink      // Not working on windows                 
+Logger::Reverse
+Logger::Conceal    // Not working on windows                 
+Logger::Strike     // Not working on windows                 
+```
+
+## Commands
+Much like colors and emphasis, you can also provide some commands, to change the logger state:
+```c++
+Logger::Clear      // Clear the console/log file                                  
+Logger::NewLine    // Write a new line, with a timestamp and tabulation - style will be continued from the last pushed one
+Logger::Pop        // Pop the style                                      
+Logger::Push       // Push the style                                     
+Logger::Invert     // Inverts background and foreground colors           
+Logger::Reset      // Reset the style, popping all pushed styles                                   
+Logger::Stylize    // Apply the last style                               
+Logger::Tab        // Tab once on a new line after this command          
+Logger::Untab      // Untab once, again on a new line after this command 
+Logger::Time       // Write a short timestamp                            
+Logger::ExactTime  // Write an exhaustive timestamp                      
+```
