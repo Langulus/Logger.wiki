@@ -224,7 +224,7 @@ Logger::Strike     // Not working on windows
 ```
 
 ## Commands
-Much like colors and emphasis, you can also provide some commands, to change the logger state:
+Much like colors and emphasis, you can also provide some commands to change the logger state:
 ```c++
 Logger::Clear      // Clear the console/log file                                  
 Logger::NewLine    // Write a new line, with a timestamp and tabulation - style will be continued from the last pushed one
@@ -240,7 +240,7 @@ Logger::ExactTime  // Write an exhaustive timestamp
 ```
 
 ## Tabulation
-You can also use `Logger::Tabs{N}` as an argument, to specify how many tabulations will be applied on next logged message.
+You can also use `Logger::Tabs{N}` as an argument to specify how many tabulations will be applied on next logged message.
 ⚠️ `Logger::Tabs{N}` should be used as the last argument, and will make the logging function return a `ScopedTab` that you should keep in a variable, that will automatically untab when out of scope. If you forget to keep that return value, you'll likely see no tabulation at all.
 ```c++
 auto scopedTabs = Logger::Network("This is a network message", Logger::Tabs{3});
@@ -252,3 +252,29 @@ Output:
 
 ![image](https://github.com/Langulus/Logger/assets/1529601/b821dfde-615c-4815-a49e-ea9a19aef316)
 
+# Attachments
+The logger interface allows for attachments via the following functions:
+```c++
+// Duplicator attachments repeat any logged message through each attachment
+Logger::AttachDuplicator(Logger::A::Interface*);
+Logger::DettachDuplicator(Logger::A::Interface*);
+
+// Redirector attachments relay any logged messages through all redirectors and then consumes the message, so that it never reaches the terminal or any duplicators. This is especially useful when you use terminals for interfaces, and logging shouldn't interfere.
+Logger::AttachRedirector(Logger::A::Interface*);
+Logger::DettachRedirector(Logger::A::Interface*);
+```
+
+HTML logging works through an attachment:
+```c++
+#include <Logger/Logger.hpp>
+
+int main(int argc, char* argv[]) {
+   // Duplicate any logging messages to an external HTML file           
+   Logger::ToHTML logFile {"logfile.htm"};
+   Logger::AttachDuplicator(&logFile);
+
+   // The message will appear both in the console, and in logfile.htm
+   Logger::Message("Howdy!");
+   return 0;
+}
+```
